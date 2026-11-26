@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TicTacToe | Jogo da velha</title>
+  <meta name="description" content="Jogo da velha contra um amigo ou contra o computador, com três níveis de dificuldade e placar salvo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="marca">Jogo da <span>Velha</span></h1>
+
+    <div class="modos" role="group" aria-label="Modo de jogo">
+      <button class="modo" data-modo="cpu" aria-pressed="true">🤖 Contra a CPU</button>
+      <button class="modo" data-modo="2p" aria-pressed="false">👥 Dois jogadores</button>
+    </div>
+    <div class="opcoes" id="opcoes-cpu">
+      <label>Dificuldade
+        <select id="nivel">
+          <option value="facil">Fácil</option>
+          <option value="medio" selected>Médio</option>
+          <option value="impossivel">Impossível</option>
+        </select>
+      </label>
+      <label>Você joga com
+        <select id="lado"><option value="X">X (começa)</option><option value="O">O</option></select>
+      </label>
+    </div>
+
+    <section class="placar" aria-label="Placar">
+      <div class="pl x"><span id="nome-x">Você</span><b id="pts-x">0</b></div>
+      <div class="pl empate"><span>Velha</span><b id="pts-e">0</b></div>
+      <div class="pl o"><span id="nome-o">CPU</span><b id="pts-o">0</b></div>
+    </section>
+
+    <p class="status" id="status" aria-live="polite">Sua vez</p>
+    <div class="tabuleiro" id="tabuleiro" role="grid" aria-label="Tabuleiro">
+      <svg class="risco" id="risco" viewBox="0 0 300 300" aria-hidden="true"><line id="linha" x1="0" y1="0" x2="0" y2="0"/></svg>
+    </div>
+
+    <div class="acoes">
+      <button class="btn" id="nova">↻ Nova partida</button>
+      <button class="btn ghost" id="desfazer">↶ Desfazer</button>
+      <button class="btn ghost" id="zerar">Zerar placar</button>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
